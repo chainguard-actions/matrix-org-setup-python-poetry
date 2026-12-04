@@ -88,7 +88,7 @@ runs:
 
     - name: Restore/cache poetry installation
       id: poetry-install-cache
-      uses: chainguard-actions/actions-cache@7efe446a398fa2b63f790b96952b4aaaf83037b3 # v3
+      uses: chainguard-actions/actions-cache@821de7c5fbc613d4be8690860d9964d0c4bfb0d1 # v3
       with:
         path: ${{ steps.site-user-base.outputs.dir }}
         key: poetry-install-cache-${{ steps.get-os-version.outputs.cache_os_key }}-${{ steps.setup-python.outputs.python-version }}-${{ inputs.poetry-version }}
@@ -111,7 +111,7 @@ runs:
 
     - name: Restore/cache poetry venv
       id: poetry-venv-cache
-      uses: chainguard-actions/actions-cache@7efe446a398fa2b63f790b96952b4aaaf83037b3 # v3
+      uses: chainguard-actions/actions-cache@821de7c5fbc613d4be8690860d9964d0c4bfb0d1 # v3
       with:
         path: ${{ steps.poetry-venvs.outputs.dir }}
         key: poetry-venv-${{ runner.os }}-${{ steps.setup-python.outputs.python-version }}-${{ hashFiles('poetry.lock') }}-${{ inputs.extras }}
