@@ -105,7 +105,9 @@ runs:
     - name: Locate poetry venv
       id: poetry-venvs
       run: |
-        echo "dir=$(python -m poetry env info -p || echo $(pwd)/.venv)" >> "$GITHUB_OUTPUT"
+        raw="$(python -m poetry env info -p || echo "$(pwd)/.venv")" || true
+        safe="$(printf '%s' "$raw" | tr -d '\n\r')"
+        echo "dir=$safe" >> "$GITHUB_OUTPUT"
       shell: bash
       working-directory: ${{ inputs.working-directory }}
 
@@ -144,7 +146,7 @@ runs:
         if [ "$INPUT_INSTALL_PROJECT" != "true" ]; then
           args+=(--no-root)
         fi
-        poetry install -vv --no-interaction "${args[@]}"
+        poetry install -vv --no-interaction ${args[@]+"${args[@]}"}
       shell: bash
       working-directory: ${{ inputs.working-directory }}
 

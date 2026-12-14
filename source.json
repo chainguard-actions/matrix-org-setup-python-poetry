@@ -4,9 +4,8 @@
   "version": "v1.2.5",
   "commit_sha": "a82e526ebef97ec2d5000e220beb07aaadfda595",
   "url": "https://github.com/matrix-org/setup-python-poetry",
-  "policy_sha": "d636be7e43ef829af6e853da6b3c7566db9f72fe",
+  "policy_sha": "374911c4be584df24e6da57af2d990570ef0f859",
   "test_policy_sha": "843adf9e4b8f85d0c08b27b9d0b09dd094b54702",
   "test_agent_version": "2",
-  "harden_agent_version": "2",
-  "dependency_fingerprint": "sha256:025881e462c9f5c3433a146e69a030dff8e0ace465249d7846abbe2785a59137"
+  "harden_agent_version": "2"
 }
