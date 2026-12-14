@@ -1,1 +1,0 @@
-VALUE = "demo-extras-ok"

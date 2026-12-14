@@ -1,1 +1,0 @@
-VALUE = "demo-pkg-ok"
